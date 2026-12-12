@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a nonnegative integer. The offsets are pairwise distinct natural numbers with $m_0=0$ and $m_i$ a positive even integer for $1\\le i\\le k$.",
+      "id": "fixed-offsets",
+      "lean_fragment": "∀ (k : ℕ) (m : Fin (k + 1) → ℕ),\n  m 0 = 0 →\n  (∀ i ≠ 0, Even (m i)) →\n  Function.Injective m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime $q$, let $w_q$ be the number of distinct residues of the offsets modulo $q$. The tuple is admissible if $w_q<q$ for every prime $q$.",
+      "id": "local-admissibility",
+      "lean_fragment": "  (∀ q : ℕ, q.Prime → ¬ Function.Surjective\n    (fun i : Fin (k + 1) => (m i : ZMod q))) →\n  let residues : ℕ → ℕ := fun q =>\n    (Set.range (fun i : Fin (k + 1) => (m i : ZMod q))).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its singular series is the positive Euler product\n\n$$\nC_P=2^k\\prod_{\\substack{q\\ge 3\\\\q\\text{ prime}}}\n\\frac{1-w_q/q}{(1-1/q)^{k+1}}.\n$$",
+      "id": "singular-series",
+      "lean_fragment": "  let singularSeries : ℝ :=\n    2 ^ k * (∏' q : {q : ℕ // q.Prime ∧ 3 ≤ q},\n      (1 - (residues q.val : ℝ) / (q.val : ℝ)) /\n        (1 - 1 / (q.val : ℝ)) ^ (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed admissible tuple of offsets $P=(m_0,\\ldots,m_k)$, let $\\pi_P(x)$ count the primes $p\\le x$ such that $p+m_i$ is prime for every $i=0,\\ldots,k$.",
+      "id": "prime-count",
+      "lean_fragment": "  let count : ℕ → ℝ := fun n =>\n    (({p : ℕ | p ≤ n ∧ ∀ i, (p + m i).Prime} : Set ℕ).ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such tuple satisfy the following asymptotic formula?\n\n$$\n\\pi_P(x)\\sim C_P\\int_2^x\\frac{dt}{(\\log t)^{k+1}}\n\\qquad (x\\to\\infty)\n$$",
+      "id": "logarithmic-asymptotic",
+      "lean_fragment": "  Filter.Tendsto\n    (fun n : ℕ =>\n      count n / (singularSeries * (∫ t in (2 : ℝ)..(n : ℝ), 1 / (Real.log t) ^ (k + 1))))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper derives this formula under Hypothesis X. The question here is the unconditional conjecture, as stated in MathWorld’s k-tuple conjecture entry.",
+      "id": "conjecture-scope",
+      "lean_fragment": "∀ (k : ℕ) (m : Fin (k + 1) → ℕ),\n  m 0 = 0 →\n  (∀ i ≠ 0, Even (m i)) →\n  Function.Injective m →\n  (∀ q : ℕ, q.Prime → ¬ Function.Surjective\n    (fun i : Fin (k + 1) => (m i : ZMod q))) →\n  let residues : ℕ → ℕ := fun q =>\n    (Set.range (fun i : Fin (k + 1) => (m i : ZMod q))).ncard\n  let singularSeries : ℝ :=\n    2 ^ k * (∏' q : {q : ℕ // q.Prime ∧ 3 ≤ q},\n      (1 - (residues q.val : ℝ) / (q.val : ℝ)) /\n        (1 - 1 / (q.val : ℝ)) ^ (k + 1))\n  let count : ℕ → ℝ := fun n =>\n    (({p : ℕ | p ≤ n ∧ ∀ i, (p + m i).Prime} : Set ℕ).ncard : ℝ)\n  Filter.Tendsto\n    (fun n : ℕ =>\n      count n / (singularSeries * (∫ t in (2 : ℝ)..(n : ℝ), 1 / (Real.log t) ^ (k + 1))))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9fdaa18bc268e46bd568a569316039249d09e730",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the conjecture for every admissible tuple by fixing the offsets, the residue tests, the singular series, and the exact counting function.",
+      "credit": "G. H. Hardy and J. E. Littlewood stated the prime pair conjecture and derived the general asymptotic under Hypothesis X. SeungJu Lee obtained the pair asymptotic under a uniform zeta ratios hypothesis. The Formal Conjectures Authors supplied the upstream Lean statement.",
+      "motivation": "Congruence obstructions explain why some fixed patterns of offsets can occur among the primes only finitely often. For patterns that pass every local test, the conjecture predicts their frequency and how it varies with the offsets.",
+      "statement": "For each fixed admissible tuple of offsets $P=(m_0,\\ldots,m_k)$, let $\\pi_P(x)$ count the primes $p\\le x$ such that $p+m_i$ is prime for every $i=0,\\ldots,k$. Does every such tuple satisfy the following asymptotic formula?\n\n$$\n\\pi_P(x)\\sim C_P\\int_2^x\\frac{dt}{(\\log t)^{k+1}}\n\\qquad (x\\to\\infty)\n$$",
+      "title": "First Hardy–Littlewood Conjecture"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确规定偏移量、剩余类检验、奇异级数和计数函数，从而表达对每个可容许元组的猜想。",
+      "credit": "G. H. Hardy 与 J. E. Littlewood 提出了素数对猜想，并在假设 X 下推导出一般渐近式。SeungJu Lee 在一致的黎曼泽塔函数比值假设下得到了素数对的渐近式。Formal Conjectures 作者提供了上游 Lean 陈述。",
+      "motivation": "同余障碍说明了为什么有些固定偏移模式只能在素数中出现有限次。对通过所有局部检验的模式，猜想预测它们出现的频率，以及频率如何随偏移量变化。",
+      "statement": "对每个固定的可容许偏移元组 $P=(m_0,\\ldots,m_k)$，令 $\\pi_P(x)$ 统计满足下列条件的素数 $p\\le x$ 的个数，其中对每个 $i=0,\\ldots,k$，$p+m_i$ 都是素数。每个这样的元组是否都满足下列渐近式？\n\n$$\n\\pi_P(x)\\sim C_P\\int_2^x\\frac{dt}{(\\log t)^{k+1}}\n\\qquad (x\\to\\infty)\n$$",
+      "title": "第一 Hardy–Littlewood 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-193927-2C3C-FirstHardyLittlewoodConjecture",
+  "review_scope": {
+    "boundary_cases": "At k = 0 the count is the ordinary prime-counting function, the singular series is one, and the assertion is the prime number theorem. At k = 1 the offset two gives the twin-prime asymptotic. Floor reduction preserves the count for real cutoffs, and finite initial cutoffs do not affect the limit.",
+    "correspondence": {
+      "conclusion": "The eligible starting-prime count divided by the singular series times the logarithmic integral tends to one as the natural-number cutoff tends to infinity.",
+      "correspondence": "The source parameter m is k + 1, and translation preserves residue image sizes. The paper's all-members cutoff and the starting-prime cutoff differ by at most B + 1 starts, where B is the largest fixed normalized offset. This bounded error vanishes relative to the positive and divergent main term.",
+      "definitions": "Subtract the smallest original shift and use its prime as the starting prime. The resulting k + 1 offsets include zero. The residues are the image of those offsets in ZMod q. The singular series is the prime product and the count is the cardinality of the bounded set of starting primes.",
+      "hypotheses": "A fixed finite tuple has zero as its first offset, distinct even positive offsets at the other indices, and an omitted residue class for every prime modulus. The asymptotic question assumes these tuple conditions.",
+      "reviewer": "site-review-YFZD3gWguGMw4Ti7meWakak0QTWQgymkp_5C7eeDaUM",
+      "scope": "The frozen open question is the admissible prime tuple conjecture in normalized coordinates. Its scope is pointwise in the tuple. The source's conditional deduction and the conjectural question are both identified in the frozen text.",
+      "source_statement": "Hardy and Littlewood, Acta Mathematica 44 (1923), page 61, Theorem X 1, equations 5.663 and 5.664, give an asymptotic for an all-prime translate of m fixed distinct integer shifts under Hypothesis X. MathWorld, k-Tuple Conjecture, equations 1 and 2, records the unconditional conjecture for admissible shifts."
+    },
+    "dependencies": "The mathematical correspondence uses translation in each residue ring, the summable tail of the local factors, the bounded cutoff discrepancy, and the continuity and positivity of the logarithmic integrand above two. The Lean source uses Mathlib's finite set cardinality, topological product, interval integral, and filters. Formal elaboration belongs to the subsequent CI check.",
+    "domains": "The tuple length parameter, normalized shifts, residue moduli, starting primes, and Lean cutoffs are natural numbers. Residues take values in the finite ring ZMod q for prime q. The count is coerced into the reals, where the Euler product, logarithmic integral, and normalized limit live.",
+    "nonvacuity": "For every k, choose the ith offset to be i times the product of primes up to k + 2. The smaller primes see one residue and the larger primes have more residue classes than there are offsets. A fixed admissible tuple has a positive convergent product and an eventually positive, divergent normalization.",
+    "preparer": "site-publication-9fdaa18bc268e46bd568a569316039249d09e730",
+    "reviewer": "site-review-YFZD3gWguGMw4Ti7meWakak0QTWQgymkp_5C7eeDaUM",
+    "source_sha256": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba",
+    "target_digest": "acad174ebc8e2fde9ee7a80ea7fe222704f62f5d72ad5ee53842b54520f7f5ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "G. H. Hardy",
+      "J. E. Littlewood"
+    ],
+    "locator": "Acta Mathematica 44 (1923), page 61, Theorem X 1, equations 5.663 and 5.664 and the footnote on Hypothesis X. Page 42, Conjecture B, gives the prime-pair case. MathWorld’s k-tuple conjecture entry, equations 1 and 2, states the unconditional general prediction.",
+    "path": "README.md",
+    "prior_credit": "G. H. Hardy and J. E. Littlewood derived the general formula under Hypothesis X and conjectured the prime-pair case. SeungJu Lee’s 2026 preprint establishes the pair asymptotic assuming a uniform zeta-ratios hypothesis. The Formal Conjectures Authors recorded the general Lean conjecture.",
+    "revision": "9fdaa18bc268e46bd568a569316039249d09e730",
+    "sha256": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba"
+  },
+  "source_digest": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba",
+  "sources": {
+    "README.md": {
+      "sha256": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (k : ℕ) (m : Fin (k + 1) → ℕ),\n  m 0 = 0 →\n  (∀ i ≠ 0, Even (m i)) →\n  Function.Injective m →\n  (∀ q : ℕ, q.Prime → ¬ Function.Surjective\n    (fun i : Fin (k + 1) => (m i : ZMod q))) →\n  let residues : ℕ → ℕ := fun q =>\n    (Set.range (fun i : Fin (k + 1) => (m i : ZMod q))).ncard\n  let singularSeries : ℝ :=\n    2 ^ k * (∏' q : {q : ℕ // q.Prime ∧ 3 ≤ q},\n      (1 - (residues q.val : ℝ) / (q.val : ℝ)) /\n        (1 - 1 / (q.val : ℝ)) ^ (k + 1))\n  let count : ℕ → ℝ := fun n =>\n    (({p : ℕ | p ≤ n ∧ ∀ i, (p + m i).Prime} : Set ℕ).ncard : ℝ)\n  Filter.Tendsto\n    (fun n : ℕ =>\n      count n / (singularSeries * (∫ t in (2 : ℝ)..(n : ℝ), 1 / (Real.log t) ^ (k + 1))))\n    Filter.atTop (nhds (1 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "acad174ebc8e2fde9ee7a80ea7fe222704f62f5d72ad5ee53842b54520f7f5ae"
+  },
+  "target_id": "proposition"
+}
