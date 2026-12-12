@@ -24,6 +24,30 @@
           "value": "形式化为每个指定元组固定局部可容许条件和预测常数，使计数渐近式的证明及其反例都能用同一个命题核验。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 0 the count is the ordinary prime-counting function, the singular series is one, and the assertion is the prime number theorem. At k = 1 the offset two gives the twin-prime asymptotic. Floor reduction preserves the count for real cutoffs, and finite initial cutoffs do not affect the limit.",
+        "correspondence": {
+          "conclusion": "The eligible starting-prime count divided by the singular series times the logarithmic integral tends to one as the natural-number cutoff tends to infinity.",
+          "correspondence": "The source parameter m is k + 1, and translation preserves residue image sizes. The paper's all-members cutoff and the starting-prime cutoff differ by at most B + 1 starts, where B is the largest fixed normalized offset. This bounded error vanishes relative to the positive and divergent main term.",
+          "definitions": "Subtract the smallest original shift and use its prime as the starting prime. The resulting k + 1 offsets include zero. The residues are the image of those offsets in ZMod q. The singular series is the prime product and the count is the cardinality of the bounded set of starting primes.",
+          "hypotheses": "A fixed finite tuple has zero as its first offset, distinct even positive offsets at the other indices, and an omitted residue class for every prime modulus. The asymptotic question assumes these tuple conditions.",
+          "reviewer": "site-review-YFZD3gWguGMw4Ti7meWakak0QTWQgymkp_5C7eeDaUM",
+          "scope": "The frozen open question is the admissible prime tuple conjecture in normalized coordinates. Its scope is pointwise in the tuple. The source's conditional deduction and the conjectural question are both identified in the frozen text.",
+          "source_statement": "Hardy and Littlewood, Acta Mathematica 44 (1923), page 61, Theorem X 1, equations 5.663 and 5.664, give an asymptotic for an all-prime translate of m fixed distinct integer shifts under Hypothesis X. MathWorld, k-Tuple Conjecture, equations 1 and 2, records the unconditional conjecture for admissible shifts."
+        },
+        "dependencies": "The mathematical correspondence uses translation in each residue ring, the summable tail of the local factors, the bounded cutoff discrepancy, and the continuity and positivity of the logarithmic integrand above two. The Lean source uses Mathlib's finite set cardinality, topological product, interval integral, and filters. Formal elaboration belongs to the subsequent CI check.",
+        "domains": "The tuple length parameter, normalized shifts, residue moduli, starting primes, and Lean cutoffs are natural numbers. Residues take values in the finite ring ZMod q for prime q. The count is coerced into the reals, where the Euler product, logarithmic integral, and normalized limit live.",
+        "evidence": {
+          "audit_sha256": "9c2557e8b8e61a4a623f9e377f34dfe048f81791e6f542c2e28678c9657ee70c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c46acc7ffafccd89f4a0e2b6798bb2a4521d57a6a73fa1c0a5ad6e6cfa08c18"
+        },
+        "nonvacuity": "For every k, choose the ith offset to be i times the product of primes up to k + 2. The smaller primes see one residue and the larger primes have more residue classes than there are offsets. A fixed admissible tuple has a positive convergent product and an eventually positive, divergent normalization.",
+        "preparer": "site-publication-9fdaa18bc268e46bd568a569316039249d09e730",
+        "reviewer": "site-review-YFZD3gWguGMw4Ti7meWakak0QTWQgymkp_5C7eeDaUM",
+        "source_sha256": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba",
+        "target_digest": "acad174ebc8e2fde9ee7a80ea7fe222704f62f5d72ad5ee53842b54520f7f5ae"
+      },
       "source": {
         "authors": [
           "G. H. Hardy",
@@ -35,7 +59,7 @@
         "revision": "9fdaa18bc268e46bd568a569316039249d09e730",
         "sha256": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "acad174ebc8e2fde9ee7a80ea7fe222704f62f5d72ad5ee53842b54520f7f5ae"
     }
   }
