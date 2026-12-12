@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-193927-2C3C-FirstHardyLittlewoodConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed admissible tuple of offsets $P=(m_0,\\ldots,m_k)$, let $\\pi_P(x)$ count the primes $p\\le x$ such that $p+m_i$ is prime for every $i=0,\\ldots,k$. Does every such tuple satisfy the following asymptotic formula?\n\n$$\n\\pi_P(x)\\sim C_P\\int_2^x\\frac{dt}{(\\log t)^{k+1}}\n\\qquad (x\\to\\infty)\n$$",
+          "title": "First Hardy–Littlewood Conjecture",
+          "value": "An exact Lean statement fixes the local admissibility test and the predicted constant for every prescribed tuple. It can express both a proof of the count asymptotic and a counterexample to it."
+        },
+        "zh": {
+          "statement": "对每个固定的可容许偏移元组 $P=(m_0,\\ldots,m_k)$，令 $\\pi_P(x)$ 统计满足下列条件的素数 $p\\le x$ 的个数，其中对每个 $i=0,\\ldots,k$，$p+m_i$ 都是素数。每个这样的元组是否都满足下列渐近式？\n\n$$\n\\pi_P(x)\\sim C_P\\int_2^x\\frac{dt}{(\\log t)^{k+1}}\n\\qquad (x\\to\\infty)\n$$",
+          "title": "第一 Hardy–Littlewood 猜想",
+          "value": "形式化为每个指定元组固定局部可容许条件和预测常数，使计数渐近式的证明及其反例都能用同一个命题核验。"
+        }
+      },
+      "source": {
+        "authors": [
+          "G. H. Hardy",
+          "J. E. Littlewood"
+        ],
+        "locator": "Acta Mathematica 44 (1923), page 61, Theorem X 1, equations 5.663 and 5.664 and the footnote on Hypothesis X. Page 42, Conjecture B, gives the prime-pair case. MathWorld’s k-tuple conjecture entry, equations 1 and 2, states the unconditional general prediction.",
+        "path": "README.md",
+        "prior_credit": "G. H. Hardy and J. E. Littlewood derived the general formula under Hypothesis X and conjectured the prime-pair case. SeungJu Lee’s 2026 preprint establishes the pair asymptotic assuming a uniform zeta-ratios hypothesis. The Formal Conjectures Authors recorded the general Lean conjecture.",
+        "revision": "c712f78bd9dd1f4cf2cab445337f64566311593b",
+        "sha256": "9bc322a0d88e77599ab19089f7cc63a65c34f831e58a6422f841ac580d8b1c01"
+      },
+      "state": "preparing",
+      "target_digest": "acad174ebc8e2fde9ee7a80ea7fe222704f62f5d72ad5ee53842b54520f7f5ae"
+    }
+  }
 }
