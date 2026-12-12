@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When k = 0, Fin (k + 1) has exactly one element. Its shift is zero, and the nonzero-index parity condition is vacuous.",
+      "clause": "fixed-offsets",
+      "conclusion": "Subtracting a common shift and permuting the offsets preserve the set of translated prime groups and the number of represented residue classes for each modulus.",
+      "definitions": "In Theorem X 1 let b_min be the smallest of its m distinct integer shifts. Translate them by subtracting b_min and index the resulting shifts with zero first. The paper's m then equals k + 1.",
+      "dependencies": "The normalization uses a minimum of a nonempty finite list of distinct integers, the finite type Fin (k + 1), and the natural-number implication that a nonzero natural is positive.",
+      "hypotheses": "The equality m 0 = 0 and injectivity imply that each nonzero index has a nonzero natural shift, hence a strictly positive shift. Evenness of the other entries follows from admissibility after normalization, since zero already occupies the even class modulo two.",
+      "nonvacuity": "For k = 1, the tuple with shifts zero and two has one positive even shift and satisfies distinctness and admissibility. More generally, multiples of the product of primes up to k + 2 supply an admissible tuple for every k.",
+      "quantifiers": "The target quantifies over every natural k and every map from Fin (k + 1) to the naturals before any count or limiting variable is introduced. Each result concerns one fixed tuple.",
+      "scope_and_credit": "Theorem X 1 permits arbitrary distinct integer shifts. The normalized nonnegative even tuple represents its admissible configurations, using the translation discussed on page 62 and the local parity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For q = 2 the image of the normalized even tuple has just one residue. For shifts zero, two, and four the image is all of ZMod 3, so the tuple fails admissibility despite the exceptional occurrence at starting prime three.",
+      "clause": "local-admissibility",
+      "conclusion": "The condition leaves at least one locally allowed starting residue at every prime and makes every factor of the singular series strictly positive.",
+      "definitions": "For prime q, ZMod q has q elements. Set.range is exactly the image of the cast shifts modulo q, and ncard gives the number w_q of distinct represented residues.",
+      "dependencies": "This equivalence uses the cardinality of ZMod q, the finite image of Fin (k + 1), and the fact that addition by the starting prime permutes residue classes.",
+      "hypotheses": "Failure of surjectivity onto a finite set of cardinality q is equivalent to w_q < q. The residue classes forbidden to the starting prime are the negatives of the represented offsets, a set of the same cardinality.",
+      "nonvacuity": "The shifts zero and two miss a residue at two, and their image has at most two elements at each larger prime.",
+      "quantifiers": "The guard ranges over every prime natural q for the same fixed tuple, independently of the starting prime and the cutoff.",
+      "scope_and_credit": "Theorem X 1 uses residue image size in equation 5.664. MathWorld imposes w_q < q for odd primes on doubled offsets. The upstream Lean checks surjectivity after translating by the starting prime. The frozen target puts the equivalent tuple condition at the top level. If the guard fails under the upstream evenness and distinctness assumptions, the relevant prime is odd. The upstream count of admissible constellations then vanishes identically, and the same obstruction makes one Euler factor zero. Its zero-to-zero asymptotic equivalence is automatic. The frozen ratio addresses the positive-series branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 every factor is one. For two offsets zero and h with h positive and even, an odd prime dividing h has w_q = 1. The remaining odd primes have w_q = 2, giving the usual prime pair constant.",
+      "clause": "singular-series",
+      "conclusion": "The real factor 2^k times the Mathlib topological product of the odd-prime factors is the same positive constant as the all-prime product in equation 5.664.",
+      "definitions": "The factor in equation 5.664 is (q/(q - 1))^(m - 1) times (q - w_q)/(q - 1). With m = k + 1 this is (1 - w_q/q)/(1 - 1/q)^(k + 1). The factor at two for w_2 = 1 is 2^k.",
+      "dependencies": "The computation uses real powers with natural exponents and the topological product of a summably perturbed family of positive factors. Its convergence and positivity follow from the tuple hypotheses.",
+      "hypotheses": "For an admissible tuple each numerator is positive and every prime denominator is positive. Distinctness implies w_q = k + 1 for every prime larger than the greatest offset difference.",
+      "nonvacuity": "For sufficiently large q the factor is 1 + O_k(q^(-2)) by cancellation of the first-order terms. The absolute sum of the logarithms of the tail factors converges, and the finite initial product is positive, giving a finite, strictly positive limit.",
+      "quantifiers": "The series is defined once for the fixed tuple. Its infinite product ranges over each odd prime exactly once, through the subtype of natural primes at least three.",
+      "scope_and_credit": "This is Hardy and Littlewood's equation 5.664 in the normalization used in MathWorld equations 1 and 2. Lee's equation 1.1 is the fixed even-gap instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint causes no discrepancy because a prime start is at least two. An endpoint at equality contributes at most one start. For a real cutoff x the frozen count equals the count at floor(x).",
+      "clause": "prime-count",
+      "conclusion": "The paper's count, with all members between one and x, bounds p by x - B up to the convention at equality. The frozen count bounds p by x. The difference is at most B + 1 integer starting values. The normalized main term diverges, so both counts give the same asymptotic.",
+      "definitions": "The Lean set is finite because it is contained in the naturals through n. Its natural cardinality counts each starting value once and is cast into the reals. Since m 0 = 0, primality at zero enforces primality of p.",
+      "dependencies": "This comparison uses the fixed maximal offset, translation of the paper's index, finite cardinality, and the fact that a bounded discrepancy divided by a divergent positive denominator tends to zero.",
+      "hypotheses": "The offsets are fixed and nonnegative. Translating the paper's group n + b_i to the start p = n + b_min makes p its smallest member and p + B its largest, with B the maximal normalized offset.",
+      "nonvacuity": "For the admissible shifts zero and two, the frozen count includes the pair starting at three at cutoff three, while the original all-members cutoff includes that pair once the larger prime five is in range.",
+      "quantifiers": "For each natural cutoff n, the set ranges over natural starting values p with p ≤ n and requires primality at all k + 1 indices, including index zero.",
+      "scope_and_credit": "The all-members convention is explicit in Theorem X 1 and in the explanation after equation 5.631. MathWorld's statement uses the starting-prime cutoff. The upstream Nat.count with n.succ has the same inclusive bound and its translated admissibility predicate holds for every start once the frozen guard holds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero integral at n = 2 has no effect on an atTop limit. At k = 0 the integral has exponent one and gives the usual logarithmic-integral statement of the prime number theorem.",
+      "clause": "logarithmic-asymptotic",
+      "conclusion": "Convergence of the real quotient to one says exactly that the count is asymptotic to the prescribed main term. For real x and N = floor(x), the numerator is constant on [N, N + 1), and the change in the integral is at most (log N)^(-(k + 1)). This proves equivalence of real and natural cutoff formulations.",
+      "definitions": "The denominator is C_P times the real interval integral from two to the real image of n of one over the natural logarithm raised to k + 1. This is G times Li_m from equation 5.663 with m = k + 1.",
+      "dependencies": "The argument uses the natural logarithm on the positive real axis, an interval integral with lower bound two, the real coercion of the natural cutoff, and the usual equivalence between a ratio limit and asymptotic equivalence with an eventually nonzero comparison function.",
+      "hypotheses": "The positive singular series and the positivity of the integrand above two give eventual strict positivity of the denominator. The ratio criterion for asymptotic equivalence then applies.",
+      "nonvacuity": "For n at least four, the integral over [n/2, n] is at least n divided by twice (log n)^(k + 1). Hence the positive normalization grows without bound and supports a genuine ratio asymptotic.",
+      "quantifiers": "The natural variable n tends to infinity under Filter.atTop for each already fixed k and tuple. The limit is the real number one.",
+      "scope_and_credit": "The exponent and lower endpoint come from the integral printed on page 61 and agree with MathWorld equation 1. The upstream formulation uses Mathlib's IsEquivalent relation, whose positive-comparator case has the same ratio limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original analytic deduction uses a positive number of shifts beyond the base. The singleton case in the target is the prime number theorem. For two shifts, page 42 explicitly calls the even-gap statement Conjecture B and page 44 gives an integral for gap two.",
+      "clause": "conjecture-scope",
+      "conclusion": "The conditional historical theorem supplies the formula being conjectured. The frozen text asks whether that formula holds for every admissible tuple and identifies the general prediction as an open conjecture.",
+      "definitions": "Hypothesis X is the analytic hypothesis in equation 5.626 on page 56, involving the limit of the generating series as r tends to one and the singular series in equations 5.625 and 5.6251.",
+      "dependencies": "Historical status follows from the original page 61 footnote and the statement following equation 5.626 on page 56. Current recorded status follows from the cited MathWorld entry. Lee Theorem 1.1 is scoped to two primes and assumes Hypothesis 2.1.",
+      "hypotheses": "The authors explicitly deduce Theorem X 1 using Hypothesis X. The frozen problem asks for the asymptotic from the tuple conditions alone, consistent with MathWorld equations 1 and 2.",
+      "nonvacuity": "The admissible pattern of shifts zero and two makes the frozen universal assertion imply the twin-prime asymptotic. The singleton case supplies the known ordinary prime-count asymptotic at the lower endpoint of the parameter range.",
+      "quantifiers": "The frozen proposition asks for the asymptotic for all fixed admissible finite offset tuples. The only implications preceding the limit concern the offset data and the local residue test.",
+      "scope_and_credit": "Credit for the conditional general formula and the pair conjecture belongs to Hardy and Littlewood. Credit for the later conditional pair result belongs to SeungJu Lee, and the fixed upstream formal statement belongs to the Formal Conjectures Authors. The saved registration as an open question and the open-as-of role on MathWorld reflect the scope of this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c46acc7ffafccd89f4a0e2b6798bb2a4521d57a6a73fa1c0a5ad6e6cfa08c18",
+  "repository": "lean4human/L4H-20261212-193927-2C3C-FirstHardyLittlewoodConjecture",
+  "reviewer_operation": "site-review-YFZD3gWguGMw4Ti7meWakak0QTWQgymkp_5C7eeDaUM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the archived Acta Mathematica original at DOI 10.1007/BF02403921, page 54 section 5.62, page 56 Hypothesis X and equation 5.631, and pages 60 to 62 equations 5.661 to 5.664 and the translation following Theorem X 1. Page 61 specifies the counting problem and the main term using distinct integer shifts, the all-members interval, the image size modulo each prime, the local Euler factor, and the logarithmic integral with exponent equal to the total number of shifts. The footnote on page 61 expressly makes the theorem a consequence of Hypothesis X. Page 42 explicitly presents the even-gap prime pair case as Conjecture B, and page 44 equation 5.322 gives the gap-two integral formulation. The MathWorld entry dated November 10, 2026 gives the unconditional admissible tuple prediction in equations 1 and 2, and explicitly reports that it remains open. Its doubled positive offsets correspond to the frozen even offsets because multiplication by two permutes each odd-prime residue ring. Lee's arXiv:2610.32672v2, Theorem 1.1 and Hypothesis 2.1, gives a conditional result for fixed even gaps. The saved open-question registration and reference roles match this scope. The upper-cutoff and parity normalizations are justified below, including the ordinary prime number theorem at one offset.",
+  "source_digest": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba",
+  "target_id": "proposition"
+}
