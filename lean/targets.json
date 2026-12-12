@@ -32,8 +32,8 @@
         "locator": "Acta Mathematica 44 (1923), page 61, Theorem X 1, equations 5.663 and 5.664 and the footnote on Hypothesis X. Page 42, Conjecture B, gives the prime-pair case. MathWorld’s k-tuple conjecture entry, equations 1 and 2, states the unconditional general prediction.",
         "path": "README.md",
         "prior_credit": "G. H. Hardy and J. E. Littlewood derived the general formula under Hypothesis X and conjectured the prime-pair case. SeungJu Lee’s 2026 preprint establishes the pair asymptotic assuming a uniform zeta-ratios hypothesis. The Formal Conjectures Authors recorded the general Lean conjecture.",
-        "revision": "c712f78bd9dd1f4cf2cab445337f64566311593b",
-        "sha256": "9bc322a0d88e77599ab19089f7cc63a65c34f831e58a6422f841ac580d8b1c01"
+        "revision": "9fdaa18bc268e46bd568a569316039249d09e730",
+        "sha256": "ca47ba8e78d9a0e3d01a5a28e24a4e7c3e264db6d303a1ec6c54bed9188dd9ba"
       },
       "state": "preparing",
       "target_digest": "acad174ebc8e2fde9ee7a80ea7fe222704f62f5d72ad5ee53842b54520f7f5ae"
